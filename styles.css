@@ -317,3 +317,275 @@ footer {
         height: 180px; /* Hace las fotos algo más bajas en móviles. */
     }
 }
+
+/* Botón fijo que abre y cierra el resumen del pedido. */
+.order-toggle {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: 1001;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    border: 0;
+    border-radius: 8px;
+    background: var(--brand);
+    color: #fff;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+}
+
+/* Pequeño contador de unidades dentro del botón flotante. */
+.order-count {
+    padding-left: 10px;
+    border-left: 1px solid rgba(255, 255, 255, 0.45);
+    font-size: 0.85rem;
+}
+
+/* Panel que aparece encima del botón flotante. */
+.order-panel {
+    position: fixed;
+    right: 20px;
+    bottom: 82px;
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    width: min(380px, calc(100vw - 32px));
+    max-height: calc(100vh - 108px);
+    overflow-y: auto;
+    padding: 18px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--panel);
+    color: var(--text);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.2);
+}
+
+/* Respeta el atributo hidden para que el panel no se vea al cargar la página. */
+.order-panel[hidden] {
+    display: none;
+}
+
+/* Título del panel y botón para cerrarlo. */
+.order-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.order-heading h2 {
+    font-size: 1.15rem;
+}
+
+.close-order {
+    width: 32px;
+    height: 32px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: #fff;
+    color: var(--text);
+    font-size: 1.25rem;
+    cursor: pointer;
+}
+
+/* Lista desplazable de productos añadidos. */
+.order-items {
+    display: flex;
+    flex-direction: column;
+    max-height: 230px;
+    overflow-y: auto;
+    list-style: none;
+    border-top: 1px solid var(--line);
+}
+
+.order-item {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.order-item-details {
+    min-width: 0;
+}
+
+.order-item-details strong,
+.order-item-details small {
+    display: block;
+}
+
+.order-item-details strong {
+    overflow-wrap: anywhere;
+    font-size: 0.9rem;
+}
+
+.order-item-details small {
+    margin-top: 3px;
+    color: var(--muted);
+    font-size: 0.8rem;
+}
+
+.order-item-controls {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.quantity-button,
+.remove-item {
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: #fff;
+    color: var(--text);
+    cursor: pointer;
+}
+
+.quantity-value {
+    min-width: 22px;
+    text-align: center;
+    font-weight: 700;
+}
+
+.remove-item {
+    margin-left: 3px;
+    color: var(--brand);
+}
+
+.empty-order {
+    padding: 14px 0;
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+/* Total del pedido separado del detalle de cada producto. */
+.order-total {
+    display: flex;
+    justify-content: space-between;
+    padding-top: 4px;
+    font-size: 1.05rem;
+}
+
+.order-total strong {
+    color: var(--brand);
+}
+
+/* Campos donde la persona escribe los datos que saldrán en el resumen. */
+.contact-fields {
+    display: grid;
+    gap: 7px;
+}
+
+.contact-fields label {
+    font-size: 0.85rem;
+    font-weight: 700;
+}
+
+.contact-fields input {
+    width: 100%;
+    min-height: 40px;
+    padding: 8px 10px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    color: var(--text);
+    font: inherit;
+}
+
+.contact-fields input:focus-visible,
+.order-panel button:focus-visible,
+.order-toggle:focus-visible {
+    outline: 3px solid rgba(138, 47, 31, 0.3);
+    outline-offset: 2px;
+}
+
+/* Coloca las acciones de PDF y WhatsApp en dos columnas. */
+.order-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+}
+
+.order-actions button {
+    min-height: 42px;
+    padding: 8px;
+    border: 0;
+    border-radius: 6px;
+    font: inherit;
+    font-size: 0.85rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.order-actions button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Muestra los dos accesos sociales como botones redondos con iconos. */
+.calculator-socials {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+
+.calculator-social {
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    background: #fff;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.calculator-social svg {
+    width: 19px;
+    height: 19px;
+    fill: currentColor;
+}
+
+.calculator-social.instagram {
+    color: #c13584;
+}
+
+.calculator-social.whatsapp {
+    color: #25d366;
+}
+
+.calculator-social:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.12);
+}
+
+.order-note {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.75rem;
+    line-height: 1.4;
+}
+
+/* Ajusta el panel al ancho de un teléfono y lo mantiene dentro de la pantalla. */
+@media (max-width: 640px) {
+    .order-toggle {
+        right: 12px;
+        bottom: 12px;
+    }
+
+    .order-panel {
+        right: 8px;
+        bottom: 72px;
+        width: calc(100vw - 32px);
+        max-height: calc(100vh - 88px);
+        padding: 14px;
+    }
+}

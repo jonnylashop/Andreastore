@@ -1,0 +1,324 @@
+/* Reinicio basico para evitar diferencias entre navegadores */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+
+/* Variables de color para reutilizar estilos facilmente */
+
+:root {
+    --bg: #f4f1eb;
+    --panel: #ffffff;
+    --dark: #171717;
+    --line: #ded7cd;
+    --brand: #8a2f1f;
+    --brand-2: #c14d35;
+    --text: #2c2a26;
+    --muted: #6f6a62;
+}
+
+
+/* Estilo general del body */
+
+body {
+    font-family: "Trebuchet MS", "Segoe UI", Tahoma, sans-serif;
+    color: var(--text);
+    background: radial-gradient(circle at 20% 0%, #fff6dd 0, transparent 40%), radial-gradient(circle at 100% 20%, #f0e1d2 0, transparent 35%), var(--bg);
+    min-height: 100vh;
+}
+
+
+/* Contenedor central para limitar ancho */
+
+.container {
+    width: min(1200px, 94%);
+    margin: 0 auto;
+}
+
+
+/* Barra superior oscura */
+
+.topbar {
+    background: var(--dark);
+    color: #fff;
+    border-bottom: 3px solid var(--brand);
+}
+
+
+/* Layout horizontal del header */
+
+.topbar-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    padding: 14px 0;
+    flex-wrap: wrap;
+}
+
+
+/* Marca/logo */
+
+.logo {
+    font-size: 1.2rem;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    color: #ffe4bb;
+}
+
+
+/* Hero/banda principal */
+
+.hero {
+    margin-top: 18px;
+    background: linear-gradient(120deg, rgba(23, 23, 23, 0.86), rgba(138, 47, 31, 0.76)), url("https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=1600&q=80") center/cover;
+    color: #fff;
+    border-radius: 14px;
+    padding: 42px 24px;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.2);
+}
+
+
+/* Titulo del hero */
+
+.hero h1 {
+    font-size: clamp(1.6rem, 2.4vw, 2.4rem);
+    margin-bottom: 8px;
+}
+
+
+/* Texto del hero */
+
+.hero p {
+    color: #f2e7dc;
+    max-width: 60ch;
+}
+
+
+/* Seccion de productos */
+
+.section {
+    margin: 22px 0 30px;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 18px;
+}
+
+
+/* Cabecera de la seccion */
+
+.section-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+
+/* Grid responsive de cards */
+
+.grid {
+    /* Organiza cuatro tarjetas por fila en pantallas amplias. */
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+}
+
+@media (max-width: 1024px) {
+    /* Reduce a dos columnas al pasar al tamaño de tableta. */
+    .grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+
+/* Tarjeta de producto */
+
+.card {
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    overflow: hidden;
+    background: #fff;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+
+/* Efecto hover de tarjeta */
+
+.card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 18px rgba(0, 0, 0, 0.08);
+}
+
+
+/* Imagen producto */
+
+.card img {
+    width: 100%;
+    height: 216px;
+    object-fit: cover;
+    display: block;
+}
+
+
+/* Cuerpo texto card */
+
+.card-body {
+    padding: 10px;
+}
+
+
+/* Nombre producto */
+
+.name {
+    font-size: 0.95rem;
+    min-height: 42px;
+    margin-bottom: 6px;
+}
+
+
+/* Fila de precio */
+
+.price-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+
+/* Precio actual */
+
+.price {
+    color: var(--brand);
+    font-weight: 800;
+}
+
+
+/* Precio anterior tachado */
+
+.old {
+    color: var(--muted);
+    text-decoration: line-through;
+    font-size: 0.84rem;
+}
+
+
+/* Fila de botones */
+
+.actions {
+    display: flex;
+    gap: 8px;
+}
+
+
+/* Botones generales */
+
+.actions button {
+    flex: 1;
+    border: none;
+    border-radius: 8px;
+    padding: 8px;
+    cursor: pointer;
+    font-weight: 700;
+}
+
+
+/* Boton principal */
+
+.btn-main {
+    background: var(--brand);
+    color: #fff;
+}
+
+
+/* Boton secundario */
+
+.btn-soft {
+    background: #f3ece5;
+    color: var(--text);
+}
+
+
+/* Permite posicionar tag sobre imagen */
+
+.media {
+    position: relative;
+}
+
+
+/* Pie de pagina */
+
+footer {
+    text-align: center;
+    color: var(--muted);
+    padding: 26px 0 34px;
+    font-size: 0.9rem;
+}
+
+.social-links {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 12px;
+    flex-wrap: wrap;
+}
+
+.social-link {
+    /* Alinea horizontalmente el icono y el texto de cada red. */
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: #fff;
+    color: var(--text);
+    text-decoration: none;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.social-link svg {
+    width: 18px;
+    height: 18px;
+    fill: currentColor;
+}
+
+.social-link:hover {
+    /* Desplaza levemente el enlace para indicar que es interactivo. */
+    transform: translateY(-2px);
+    box-shadow: 0 8px 14px rgba(0, 0, 0, 0.08);
+}
+
+.social-link.instagram {
+    color: #c13584;
+}
+
+.social-link.whatsapp {
+    color: #25d366;
+}
+
+
+/* Ajustes para movil */
+
+@media (max-width: 640px) {
+    /* En móviles cada producto usa una columna de ancho completo. */
+    .grid {
+        grid-template-columns: 1fr;
+    }
+    .topbar-inner {
+        padding: 10px 0;
+    }
+    .hero {
+        padding: 26px 16px;
+    }
+    .card img {
+        height: 180px;
+    }
+}

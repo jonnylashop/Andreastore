@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<!-- Indica al navegador que usamos HTML5 -->
+<html lang="es">
+<!-- Comienza el documento HTML y define idioma espanol -->
+
+<head>
+    <!-- Metadatos y configuracion de la pagina -->
+    <meta charset="UTF-8" />
+    <!-- Permite usar caracteres UTF-8 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Hace que la web se adapte bien en movil -->
+    <title>Andrea's shop</title>
+    <!-- Titulo que aparece en la pestana del navegador -->
+    <!-- Carga la hoja que define la presentación visual de la página. -->
+    <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+    <!-- Encabezado superior con marca -->
+    <header class="topbar">
+        <div class="container topbar-inner">
+            <!-- Nombre visible de la tienda en el encabezado. -->
+            <div class="logo">Andrea's Shop</div>
+        </div>
+    </header>
+
+    <!-- Hero principal -->
+    <main class="container">
+        <!-- Presenta el título y el texto introductorio de la tienda. -->
+        <section class="hero">
+            <h1>Katalogoa</h1>
+            <p>Artisautza zainduenetik sortutako produktuak</p>
+        </section>
+
+        <!-- Bloque de productos -->
+        <!-- Agrupa el contador y la cuadrícula que JavaScript rellenará. -->
+        <section class="section">
+            <div class="section-head">
+                <h2>Catalogo completo (17)</h2>
+                <small id="count">0 resultados</small>
+            </div>
+
+            <!-- Aqui JS inyecta las tarjetas -->
+            <div id="grid" class="grid"></div>
+        </section>
+    </main>
+
+    <!-- Pie -->
+    <footer>
+        <p>Hecho para practicar HTML + CSS + JS paso a paso.</p>
+        <div class="social-links" aria-label="Redes sociales">
+            <!-- Abre la cuenta social en otra pestaña sin exponer window.opener. -->
+            <a class="social-link instagram" href="https://instagram.com/saland_crafts" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+                <!-- Icono vectorial decorativo: el nombre accesible está en el enlace. -->
+                <svg viewBox="0 0 24 24" role="img" aria-hidden="true">
+                        <path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7zm11.5 1.5a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6z" />
+                    </svg>
+                <span>Instagram</span>
+            </a>
+                <a class="social-link whatsapp" href="https://wa.me/34673121529" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
+                <!-- Icono vectorial decorativo de WhatsApp. -->
+                <svg viewBox="0 0 24 24" role="img" aria-hidden="true">
+                        <path d="M12 2a10 10 0 0 0-8.66 15l-1.23 4.5 4.62-1.2A10 10 0 1 0 12 2zm0 2a8 8 0 0 1 6.93 12l-.18.3-.74 1.2-.22.36-2.25.58-.39.1-.37-.17-1.66-.77a6.58 6.58 0 0 1-3.45-3.33l-.74-1.6-.16-.34.08-.37.53-2.2.08-.35.3-.21 1.24-.83.3-.2h.37A8 8 0 0 1 12 4z" />
+                    </svg>
+                <span>WhatsApp</span>
+            </a>
+        </div>
+    </footer>
+
+    <!-- Carga la lógica al final, cuando los elementos consultados ya existen. -->
+    <script src="app.js"></script>
+</body>
+
+</html>

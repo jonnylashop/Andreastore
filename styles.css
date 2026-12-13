@@ -1,324 +1,319 @@
-/* Reinicio basico para evitar diferencias entre navegadores */
+/* Ajustes iniciales para que los navegadores partan de márgenes y tamaños coherentes. */
 
 * {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
+    box-sizing: border-box; /* El ancho incluye el contenido, el borde y el espacio interior. */
+    margin: 0; /* Quita los márgenes que el navegador añade por defecto. */
+    padding: 0; /* Quita el espacio interior que el navegador añade por defecto. */
 }
 
 
-/* Variables de color para reutilizar estilos facilmente */
+/* Colores con nombre para poder reutilizarlos y cambiarlos desde un solo lugar. */
 
 :root {
-    --bg: #f4f1eb;
-    --panel: #ffffff;
-    --dark: #171717;
-    --line: #ded7cd;
-    --brand: #8a2f1f;
-    --brand-2: #c14d35;
-    --text: #2c2a26;
-    --muted: #6f6a62;
+    --bg: #f4f1eb; /* Color de fondo general de la página. */
+    --panel: #ffffff; /* Color de fondo de paneles y zonas de contenido. */
+    --dark: #171717; /* Color oscuro usado en la barra superior. */
+    --line: #ded7cd; /* Color de bordes y separadores. */
+    --brand: #8a2f1f; /* Color principal de la marca. */
+    --brand-2: #c14d35; /* Variante más clara del color de marca. */
+    --text: #2c2a26; /* Color normal de los textos. */
+    --muted: #6f6a62; /* Color gris para textos secundarios. */
 }
 
 
-/* Estilo general del body */
+/* Apariencia básica de toda la página. */
 
 body {
-    font-family: "Trebuchet MS", "Segoe UI", Tahoma, sans-serif;
-    color: var(--text);
-    background: radial-gradient(circle at 20% 0%, #fff6dd 0, transparent 40%), radial-gradient(circle at 100% 20%, #f0e1d2 0, transparent 35%), var(--bg);
-    min-height: 100vh;
+    font-family: "Trebuchet MS", "Segoe UI", Tahoma, sans-serif; /* Fuentes usadas para escribir los textos. */
+    color: var(--text); /* Aplica el color de texto definido arriba. */
+    background: radial-gradient(circle at 20% 0%, #fff6dd 0, transparent 40%), radial-gradient(circle at 100% 20%, #f0e1d2 0, transparent 35%), var(--bg); /* Combina manchas suaves de color con el fondo principal. */
+    min-height: 100vh; /* Hace que el fondo cubra como mínimo toda la altura de la ventana. */
 }
 
 
-/* Contenedor central para limitar ancho */
+/* Centra el contenido y evita que se estire demasiado en pantallas grandes. */
 
 .container {
-    width: min(1200px, 94%);
-    margin: 0 auto;
+    width: min(1200px, 94%); /* Usa el 94% del ancho, pero nunca supera 1200 píxeles. */
+    margin: 0 auto; /* Deja el mismo margen a izquierda y derecha para centrarlo. */
 }
 
 
-/* Barra superior oscura */
+/* Banda superior que contiene el nombre de la tienda. */
 
 .topbar {
-    background: var(--dark);
-    color: #fff;
-    border-bottom: 3px solid var(--brand);
+    background: var(--dark); /* Pinta el fondo con el color oscuro de la marca. */
+    color: #fff; /* Hace blancos los textos de esta banda. */
+    border-bottom: 3px solid var(--brand); /* Añade una línea de marca bajo la banda. */
 }
 
 
-/* Layout horizontal del header */
+/* Ordena los elementos de la cabecera en una fila flexible. */
 
 .topbar-inner {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 18px;
-    padding: 14px 0;
-    flex-wrap: wrap;
+    display: flex; /* Activa la distribución flexible para colocar elementos en fila. */
+    align-items: center; /* Alinea los elementos por el centro vertical. */
+    justify-content: space-between; /* Deja espacio entre los extremos de la fila. */
+    gap: 18px; /* Mantiene separación si hay varios elementos. */
+    padding: 14px 0; /* Añade espacio arriba y abajo, sin espacio lateral. */
+    flex-wrap: wrap; /* Permite bajar elementos a otra línea si falta espacio. */
 }
 
 
-/* Marca/logo */
+/* Estilo del nombre de la tienda. */
 
 .logo {
-    font-size: 1.2rem;
-    font-weight: 800;
-    letter-spacing: 0.5px;
-    color: #ffe4bb;
+    font-size: 1.2rem; /* Aumenta el tamaño del nombre respecto al texto normal. */
+    font-weight: 800; /* Hace que las letras se vean muy gruesas. */
+    letter-spacing: 0.5px; /* Separa ligeramente las letras. */
+    color: #ffe4bb; /* Usa un tono claro para destacar sobre el fondo oscuro. */
 }
 
 
-/* Hero/banda principal */
+/* Bloque destacado que aparece al inicio del contenido. */
 
 .hero {
-    margin-top: 18px;
-    background: linear-gradient(120deg, rgba(23, 23, 23, 0.86), rgba(138, 47, 31, 0.76)), url("https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=1600&q=80") center/cover;
-    color: #fff;
-    border-radius: 14px;
-    padding: 42px 24px;
-    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.2);
+    margin-top: 18px; /* Separa el bloque de la cabecera. */
+    background: linear-gradient(120deg, rgba(23, 23, 23, 0.86), rgba(138, 47, 31, 0.76)), url("https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=1600&q=80") center/cover; /* Combina una capa oscura con una foto de fondo. */
+    color: #fff; /* Pone el texto en blanco sobre el fondo oscuro. */
+    border-radius: 14px; /* Redondea las esquinas del bloque. */
+    padding: 42px 24px; /* Añade espacio alrededor del texto: vertical y horizontal. */
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.2); /* Añade sombra debajo para darle profundidad. */
 }
 
 
-/* Titulo del hero */
+/* Tamaño y separación del título principal. */
 
 .hero h1 {
-    font-size: clamp(1.6rem, 2.4vw, 2.4rem);
-    margin-bottom: 8px;
+    font-size: clamp(1.6rem, 2.4vw, 2.4rem); /* Ajusta el tamaño entre un mínimo y un máximo. */
+    margin-bottom: 8px; /* Separa el título del texto que viene debajo. */
 }
 
 
-/* Texto del hero */
+/* Ajustes del texto bajo el título principal. */
 
 .hero p {
-    color: #f2e7dc;
-    max-width: 60ch;
+    color: #f2e7dc; /* Usa un blanco cálido para que el texto se lea sobre la foto. */
+    max-width: 60ch; /* Evita que una línea de texto sea demasiado larga. */
 }
 
 
-/* Seccion de productos */
+/* Panel que contiene el catálogo completo. */
 
 .section {
-    margin: 22px 0 30px;
-    background: var(--panel);
-    border: 1px solid var(--line);
-    border-radius: 14px;
-    padding: 18px;
+    margin: 22px 0 30px; /* Deja espacio arriba y abajo del panel. */
+    background: var(--panel); /* Usa el color claro definido en las variables. */
+    border: 1px solid var(--line); /* Dibuja un borde fino alrededor del panel. */
+    border-radius: 14px; /* Redondea sus esquinas. */
+    padding: 18px; /* Separa el contenido de los bordes interiores. */
 }
 
 
-/* Cabecera de la seccion */
+/* Alinea el título del catálogo y su contador. */
 
 .section-head {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 14px;
-    gap: 12px;
-    flex-wrap: wrap;
+    display: flex; /* Coloca los elementos de la cabecera en una fila. */
+    justify-content: space-between; /* Manda el título a un lado y el contador al otro. */
+    align-items: center; /* Alinea ambos elementos verticalmente. */
+    margin-bottom: 14px; /* Separa la cabecera de las tarjetas. */
+    gap: 12px; /* Deja espacio entre el título y el contador. */
+    flex-wrap: wrap; /* Permite que el contador baje si la pantalla es estrecha. */
 }
 
 
 /* Grid responsive de cards */
 
 .grid {
-    /* Organiza cuatro tarjetas por fila en pantallas amplias. */
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 14px;
+    display: grid; /* Activa una cuadrícula para colocar las tarjetas. */
+    grid-template-columns: repeat(4, minmax(0, 1fr)); /* Crea cuatro columnas del mismo ancho. */
+    gap: 14px; /* Deja espacio entre las tarjetas. */
 }
 
 @media (max-width: 1024px) {
-    /* Reduce a dos columnas al pasar al tamaño de tableta. */
     .grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-columns: repeat(2, minmax(0, 1fr)); /* En pantallas medianas usa dos columnas. */
     }
 }
 
 
-/* Tarjeta de producto */
+/* Apariencia de cada tarjeta individual. */
 
 .card {
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    overflow: hidden;
-    background: #fff;
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    border: 1px solid var(--line); /* Dibuja un borde fino alrededor de la tarjeta. */
+    border-radius: 12px; /* Redondea las esquinas de la tarjeta. */
+    overflow: hidden; /* Recorta la imagen para que respete las esquinas redondeadas. */
+    background: #fff; /* Mantiene el fondo de la tarjeta blanco. */
+    transition: transform 0.2s ease, box-shadow 0.2s ease; /* Suaviza el movimiento y la sombra al pasar el ratón. */
 }
 
 
-/* Efecto hover de tarjeta */
+/* Cambio visual de la tarjeta cuando el puntero está encima. */
 
 .card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 10px 18px rgba(0, 0, 0, 0.08);
+    transform: translateY(-4px); /* Desplaza la tarjeta cuatro píxeles hacia arriba. */
+    box-shadow: 0 10px 18px rgba(0, 0, 0, 0.08); /* Añade una sombra algo más visible. */
 }
 
 
-/* Imagen producto */
+/* Tamaño y encuadre de la foto en cada tarjeta. */
 
 .card img {
-    width: 100%;
-    height: 216px;
-    object-fit: cover;
-    display: block;
+    width: 100%; /* Ocupa todo el ancho disponible de la tarjeta. */
+    height: 216px; /* Da la misma altura a todas las fotos. */
+    object-fit: cover; /* Recorta lo necesario para llenar el espacio sin deformar la foto. */
+    display: block; /* Evita el pequeño espacio que los navegadores dejan bajo las imágenes. */
 }
 
 
 /* Cuerpo texto card */
 
 .card-body {
-    padding: 10px;
+    padding: 10px; /* Separa el nombre y los precios de los bordes de la tarjeta. */
 }
 
 
 /* Nombre producto */
 
 .name {
-    font-size: 0.95rem;
-    min-height: 42px;
-    margin-bottom: 6px;
+    font-size: 0.95rem; /* Ajusta el tamaño del nombre. */
+    min-height: 42px; /* Reserva espacio para alinear los precios aunque el nombre ocupe una línea. */
+    margin-bottom: 6px; /* Separa el nombre del precio. */
 }
 
 
 /* Fila de precio */
 
 .price-row {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    margin-bottom: 8px;
+    display: flex; /* Coloca los precios en la misma fila. */
+    align-items: center; /* Alinea los precios verticalmente. */
+    gap: 8px; /* Separa el precio actual del anterior. */
+    margin-bottom: 8px; /* Deja espacio antes de los botones. */
 }
 
 
 /* Precio actual */
 
 .price {
-    color: var(--brand);
-    font-weight: 800;
+    color: var(--brand); /* Resalta el precio actual con el color de marca. */
+    font-weight: 800; /* Hace que el precio actual aparezca en negrita. */
 }
 
 
 /* Precio anterior tachado */
 
 .old {
-    color: var(--muted);
-    text-decoration: line-through;
-    font-size: 0.84rem;
+    color: var(--muted); /* Atenúa el precio anterior. */
+    text-decoration: line-through; /* Tacha el precio anterior para distinguirlo. */
+    font-size: 0.84rem; /* Lo hace un poco más pequeño que el precio actual. */
 }
 
 
 /* Fila de botones */
 
 .actions {
-    display: flex;
-    gap: 8px;
+    display: flex; /* Coloca los botones de la tarjeta en una fila. */
+    gap: 8px; /* Deja un hueco entre los botones. */
 }
 
 
 /* Botones generales */
 
 .actions button {
-    flex: 1;
-    border: none;
-    border-radius: 8px;
-    padding: 8px;
-    cursor: pointer;
-    font-weight: 700;
+    flex: 1; /* Hace que los botones compartan el ancho disponible. */
+    border: none; /* Quita el borde predeterminado del navegador. */
+    border-radius: 8px; /* Redondea las esquinas del botón. */
+    padding: 8px; /* Añade espacio alrededor del texto del botón. */
+    cursor: pointer; /* Muestra una mano para indicar que se puede pulsar. */
+    font-weight: 700; /* Hace el texto del botón más grueso. */
 }
 
 
 /* Boton principal */
 
 .btn-main {
-    background: var(--brand);
-    color: #fff;
+    background: var(--brand); /* Pinta el botón principal con el color de marca. */
+    color: #fff; /* Hace blanco el texto para que contraste. */
 }
 
 
 /* Boton secundario */
 
 .btn-soft {
-    background: #f3ece5;
-    color: var(--text);
+    background: #f3ece5; /* Da al botón secundario un fondo claro. */
+    color: var(--text); /* Mantiene el texto en el color normal. */
 }
 
 
 /* Permite posicionar tag sobre imagen */
 
 .media {
-    position: relative;
+    position: relative; /* Sirve de referencia si luego se colocan etiquetas sobre la foto. */
 }
 
 
 /* Pie de pagina */
 
 footer {
-    text-align: center;
-    color: var(--muted);
-    padding: 26px 0 34px;
-    font-size: 0.9rem;
+    text-align: center; /* Centra el texto del pie de página. */
+    color: var(--muted); /* Usa un color secundario menos llamativo. */
+    padding: 26px 0 34px; /* Deja espacio arriba y abajo del pie. */
+    font-size: 0.9rem; /* Hace el texto un poco más pequeño que el tamaño normal. */
 }
 
 .social-links {
-    display: flex;
-    justify-content: center;
-    gap: 12px;
-    margin-top: 12px;
-    flex-wrap: wrap;
+    display: flex; /* Coloca los enlaces sociales en una fila flexible. */
+    justify-content: center; /* Centra esa fila. */
+    gap: 12px; /* Separa los enlaces entre sí. */
+    margin-top: 12px; /* Separa los enlaces del texto que está encima. */
+    flex-wrap: wrap; /* Permite que los enlaces bajen si falta espacio. */
 }
 
 .social-link {
-    /* Alinea horizontalmente el icono y el texto de cada red. */
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 8px 12px;
-    border-radius: 999px;
-    border: 1px solid var(--line);
-    background: #fff;
-    color: var(--text);
-    text-decoration: none;
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    display: inline-flex; /* Alinea icono y texto dentro del enlace. */
+    align-items: center; /* Centra icono y texto verticalmente. */
+    gap: 8px; /* Deja un espacio entre el icono y su nombre. */
+    padding: 8px 12px; /* Hace el área pulsable más grande que el texto. */
+    border-radius: 999px; /* Redondea mucho las esquinas para formar una pastilla. */
+    border: 1px solid var(--line); /* Dibuja un borde claro alrededor del enlace. */
+    background: #fff; /* Pone un fondo blanco detrás del enlace. */
+    color: var(--text); /* Define el color inicial del texto y el icono. */
+    text-decoration: none; /* Quita el subrayado habitual de los enlaces. */
+    transition: transform 0.2s ease, box-shadow 0.2s ease; /* Suaviza el movimiento y la sombra al pasar el ratón. */
 }
 
 .social-link svg {
-    width: 18px;
-    height: 18px;
-    fill: currentColor;
+    width: 18px; /* Define el ancho del icono. */
+    height: 18px; /* Define el alto del icono. */
+    fill: currentColor; /* Pinta el dibujo con el mismo color que el enlace. */
 }
 
 .social-link:hover {
-    /* Desplaza levemente el enlace para indicar que es interactivo. */
-    transform: translateY(-2px);
-    box-shadow: 0 8px 14px rgba(0, 0, 0, 0.08);
+    transform: translateY(-2px); /* Eleva el enlace un poco cuando se apunta con el ratón. */
+    box-shadow: 0 8px 14px rgba(0, 0, 0, 0.08); /* Añade una sombra para remarcar la interacción. */
 }
 
 .social-link.instagram {
-    color: #c13584;
+    color: #c13584; /* Usa el color asociado a Instagram para su icono y texto. */
 }
 
 .social-link.whatsapp {
-    color: #25d366;
+    color: #25d366; /* Usa el color asociado a WhatsApp para su icono y texto. */
 }
 
 
 /* Ajustes para movil */
 
 @media (max-width: 640px) {
-    /* En móviles cada producto usa una columna de ancho completo. */
     .grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: 1fr; /* En móviles muestra una sola tarjeta por fila. */
     }
     .topbar-inner {
-        padding: 10px 0;
+        padding: 10px 0; /* Reduce el espacio de la cabecera en pantallas pequeñas. */
     }
     .hero {
-        padding: 26px 16px;
+        padding: 26px 16px; /* Reduce el espacio interior del bloque destacado. */
     }
     .card img {
-        height: 180px;
+        height: 180px; /* Hace las fotos algo más bajas en móviles. */
     }
 }

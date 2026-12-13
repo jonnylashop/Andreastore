@@ -1,74 +1,86 @@
+<!-- Le dice al navegador que este archivo usa la versión actual de HTML. -->
 <!DOCTYPE html>
-<!-- Indica al navegador que usamos HTML5 -->
+<!-- La etiqueta html envuelve toda la página; lang indica que el idioma principal es español. -->
 <html lang="es">
-<!-- Comienza el documento HTML y define idioma espanol -->
 
 <head>
-    <!-- Metadatos y configuracion de la pagina -->
+    <!-- head guarda información de configuración que normalmente no aparece en la página. -->
     <meta charset="UTF-8" />
-    <!-- Permite usar caracteres UTF-8 -->
+    <!-- Permite mostrar correctamente letras con tildes y otros caracteres. -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <!-- Hace que la web se adapte bien en movil -->
+    <!-- Ajusta el ancho de la página al ancho de la pantalla, especialmente en móviles. -->
     <title>Andrea's shop</title>
-    <!-- Titulo que aparece en la pestana del navegador -->
-    <!-- Carga la hoja que define la presentación visual de la página. -->
+    <!-- Texto que aparece en la pestaña del navegador. -->
+    <!-- Conecta este HTML con el archivo CSS, que controla colores, tamaños y distribución. -->
     <link rel="stylesheet" href="styles.css" />
 </head>
 
 <body>
-    <!-- Encabezado superior con marca -->
+    <!-- body contiene todo lo que la persona ve en la página. -->
+    <!-- Cabecera superior de la tienda. class permite aplicarle estilos desde styles.css. -->
     <header class="topbar">
+        <!-- container centra el contenido; topbar-inner organiza sus elementos en una fila. -->
         <div class="container topbar-inner">
-            <!-- Nombre visible de la tienda en el encabezado. -->
+            <!-- Nombre o logotipo escrito de la tienda. -->
             <div class="logo">Andrea's Shop</div>
         </div>
     </header>
 
-    <!-- Hero principal -->
+    <!-- main agrupa el contenido principal y container limita su ancho. -->
     <main class="container">
-        <!-- Presenta el título y el texto introductorio de la tienda. -->
+        <!-- Bloque destacado que presenta el título y una frase de bienvenida. -->
         <section class="hero">
+            <!-- Título principal de esta página. -->
             <h1>Katalogoa</h1>
+            <!-- Texto breve que acompaña al título. -->
             <p>Artisautza zainduenetik sortutako produktuak</p>
         </section>
 
-        <!-- Bloque de productos -->
-        <!-- Agrupa el contador y la cuadrícula que JavaScript rellenará. -->
+        <!-- Zona del catálogo: contiene su título, el contador y las tarjetas de productos. -->
         <section class="section">
+            <!-- Cabecera de la lista; CSS coloca el título y el contador uno junto al otro. -->
             <div class="section-head">
                 <h2>Catalogo completo (17)</h2>
+                <!-- JavaScript cambiará este texto para indicar cuántos productos se muestran. -->
                 <small id="count">0 resultados</small>
             </div>
 
-            <!-- Aqui JS inyecta las tarjetas -->
+            <!-- JavaScript buscará este id y pondrá aquí las tarjetas del catálogo. -->
             <div id="grid" class="grid"></div>
         </section>
     </main>
 
-    <!-- Pie -->
+    <!-- Pie de página con una nota y enlaces a las redes sociales. -->
     <footer>
         <p>Hecho para practicar HTML + CSS + JS paso a paso.</p>
+        <!-- Grupo de enlaces sociales; aria-label describe el grupo a lectores de pantalla. -->
         <div class="social-links" aria-label="Redes sociales">
-            <!-- Abre la cuenta social en otra pestaña sin exponer window.opener. -->
+            <!-- Enlace a Instagram; target abre otra pestaña y rel añade protección al hacerlo. -->
             <a class="social-link instagram" href="https://instagram.com/saland_crafts" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
-                <!-- Icono vectorial decorativo: el nombre accesible está en el enlace. -->
+                <!-- svg dibuja un icono con líneas; aria-hidden evita leerlo porque el enlace ya tiene nombre. -->
                 <svg viewBox="0 0 24 24" role="img" aria-hidden="true">
+                        <!-- path contiene las instrucciones geométricas que forman el dibujo de Instagram. -->
                         <path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7zm11.5 1.5a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6z" />
                     </svg>
+                <!-- Texto visible que identifica el enlace. -->
                 <span>Instagram</span>
             </a>
-                <a class="social-link whatsapp" href="https://wa.me/34673121529" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
-                <!-- Icono vectorial decorativo de WhatsApp. -->
+            <!-- Enlace que abre una conversación de WhatsApp con el número indicado en la dirección. -->
+            <a class="social-link whatsapp" href="https://wa.me/34673121529" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
+                <!-- Segundo icono vectorial; el nombre accesible lo proporciona aria-label. -->
                 <svg viewBox="0 0 24 24" role="img" aria-hidden="true">
+                        <!-- Estas coordenadas dibujan la forma del icono de WhatsApp. -->
                         <path d="M12 2a10 10 0 0 0-8.66 15l-1.23 4.5 4.62-1.2A10 10 0 1 0 12 2zm0 2a8 8 0 0 1 6.93 12l-.18.3-.74 1.2-.22.36-2.25.58-.39.1-.37-.17-1.66-.77a6.58 6.58 0 0 1-3.45-3.33l-.74-1.6-.16-.34.08-.37.53-2.2.08-.35.3-.21 1.24-.83.3-.2h.37A8 8 0 0 1 12 4z" />
                     </svg>
+                <!-- Etiqueta visible del enlace de WhatsApp. -->
                 <span>WhatsApp</span>
             </a>
         </div>
     </footer>
 
-    <!-- Carga la lógica al final, cuando los elementos consultados ya existen. -->
+    <!-- Carga app.js al final para que los elementos HTML anteriores ya estén creados. -->
     <script src="app.js"></script>
 </body>
 
+<!-- Cierra el elemento que contiene toda la página. -->
 </html>
